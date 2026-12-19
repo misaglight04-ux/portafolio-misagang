@@ -31,8 +31,8 @@ const PROJECTS = [
       "Videojuego 2D tipo endless runner hecho sobre Canvas: obstáculos aleatorios, récord guardado en el navegador y controles para teclado y táctil.",
     tags: ["JavaScript", "Canvas", "Game Dev"],
     links: [
-      { label: "Ver demo", url: "https://tu-usuario.github.io/pixel-runner", icon: "external" },
-      { label: "Código", url: "https://github.com/tu-usuario/pixel-runner", icon: "github" },
+      { label: "Ver demo", url: "https://misaglight04-ux.github.io/pixel-runner", icon: "external" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/pixel-runner", icon: "github" },
     ],
   },
   {
@@ -41,7 +41,7 @@ const PROJECTS = [
       "Script de automatización que ordena la carpeta de descargas por tipo de archivo, renombra documentos y genera un informe diario.",
     tags: ["Python", "Automatización", "CLI"],
     links: [
-      { label: "Código", url: "https://github.com/tu-usuario/auto-organizador", icon: "github" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/auto-organizador", icon: "github" },
     ],
   },
   {
@@ -50,8 +50,8 @@ const PROJECTS = [
       "Aplicación web para tomar apuntes con etiquetas, búsqueda instantánea y modo offline usando el almacenamiento local del navegador.",
     tags: ["HTML", "CSS", "JavaScript", "localStorage"],
     links: [
-      { label: "Ver demo", url: "https://tu-usuario.github.io/devnotes", icon: "external" },
-      { label: "Código", url: "https://github.com/tu-usuario/devnotes", icon: "github" },
+      { label: "Ver demo", url: "https://misaglight04-ux.github.io/devnotes", icon: "external" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/devnotes", icon: "github" },
     ],
   },
   {
@@ -60,8 +60,8 @@ const PROJECTS = [
       "Pequeña app que consulta una API pública de clima: búsqueda por ciudad, pronóstico básico y fondo que cambia según el clima.",
     tags: ["JavaScript", "API REST", "Fetch"],
     links: [
-      { label: "Ver demo", url: "https://tu-usuario.github.io/clima-ahora", icon: "external" },
-      { label: "Código", url: "https://github.com/tu-usuario/clima-ahora", icon: "github" },
+      { label: "Ver demo", url: "https://misaglight04-ux.github.io/clima-ahora", icon: "external" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/clima-ahora", icon: "github" },
     ],
   },
 ];
