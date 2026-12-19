@@ -26,6 +26,18 @@
 -------------------------------------------------------------------------- */
 const PROJECTS = [
   {
+    // Proyecto real y destacado: en escritorio ocupa toda la fila del grid
+    featured: true,
+    title: "PlantaScan",
+    description:
+      "Escáner de plantas con IA: tomas una foto y recibes al instante el estado general, la especie probable, un diagnóstico de hojas, hidratación, luz y plagas, y un plan de cuidados paso a paso. App mobile-first con historial local y proxy seguro en Cloudflare Workers.",
+    tags: ["HTML", "CSS", "JavaScript", "Cloudflare Workers", "DeepSeek API"],
+    links: [
+      { label: "Ver demo", url: "https://misaglight04-ux.github.io/plantascan-web/", icon: "external" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/plantascan-web", icon: "github" },
+    ],
+  },
+  {
     title: "Pixel Runner",
     description:
       "Videojuego 2D tipo endless runner hecho sobre Canvas: obstáculos aleatorios, récord guardado en el navegador y controles para teclado y táctil.",
@@ -124,11 +136,13 @@ function renderProjects() {
       .join("");
 
     // --reveal-delay escalona la aparición de las tarjetas al hacer scroll
+    const featuredClass = project.featured ? " project-card--featured" : "";
     return `
-      <article class="project-card reveal" style="--reveal-delay: ${index * 90}ms">
+      <article class="project-card reveal${featuredClass}" style="--reveal-delay: ${index * 90}ms">
         <div class="project-card__top">
           <span class="project-card__number">${number}</span>
           <span class="project-card__line" aria-hidden="true"></span>
+          ${project.featured ? '<span class="project-card__flag">Destacado</span>' : ""}
         </div>
         <h3 class="project-card__title">${escapeHTML(project.title)}</h3>
         <p class="project-card__desc">${escapeHTML(project.description)}</p>

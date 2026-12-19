@@ -651,6 +651,28 @@ body::after {
 .project-card:hover::before { opacity: 1; }
 .project-card:hover::after { transform: scaleX(1); }
 
+/* Tarjeta destacada: ocupa toda la fila del grid en escritorio */
+.project-card--featured { grid-column: 1 / -1; }
+.project-card__flag {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid rgba(56, 217, 245, 0.35);
+  border-radius: 999px;
+  background: rgba(56, 217, 245, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+@media (min-width: 720px) {
+  .project-card--featured { padding: clamp(26px, 3vw, 34px); }
+  .project-card--featured .project-card__title { font-size: 1.5rem; }
+  .project-card--featured .project-card__desc { max-width: 64ch; font-size: 1rem; }
+}
+
 .project-card__top {
   display: flex;
   align-items: center;
