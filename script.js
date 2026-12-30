@@ -37,22 +37,22 @@ const PROJECTS = [
   },
   {
     featured: true,
-    title: "luau-toasts",
-    description:
-      "Notificaciones para juegos de Roblox, hechas con React-Luau. Cuatro tipos (info, éxito, aviso y error), cierre automático con barra de tiempo y una cola que limita cuántas se ven a la vez.",
-    tags: ["Luau", "Roblox", "React-Luau", "Rojo"],
-    links: [
-      { label: "Código", url: "https://github.com/misaglight04-ux/luau-toasts", icon: "github" },
-    ],
-  },
-  {
-    featured: true,
     title: "lucha-code",
     description:
       "Tú contra tu agente de código, en una pelea animada de lucha libre. Lee tu historial de Claude Code, Codex y Gemini CLI, cuenta tus peores manías y las del agente, y las convierte en cinco rounds con sonido y video para compartir. Todo corre en tu equipo.",
     tags: ["JavaScript", "Node.js", "HTML", "CLI"],
     links: [
       { label: "Código", url: "https://github.com/misaglight04-ux/lucha-code", icon: "github" },
+    ],
+  },
+  {
+    featured: true,
+    title: "luau-toasts",
+    description:
+      "Notificaciones para juegos de Roblox, hechas con React-Luau. Cuatro tipos (info, éxito, aviso y error), cierre automático con barra de tiempo y una cola que limita cuántas se ven a la vez.",
+    tags: ["Luau", "Roblox", "React-Luau", "Rojo"],
+    links: [
+      { label: "Código", url: "https://github.com/misaglight04-ux/luau-toasts", icon: "github" },
     ],
   },
   {
