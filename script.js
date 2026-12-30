@@ -27,6 +27,16 @@
 const PROJECTS = [
   {
     featured: true,
+    title: "repo-xray",
+    description:
+      "Herramienta de terminal que revisa cualquier repositorio local y le da una nota de salud del 0 al 100. Detecta posibles claves expuestas, archivos gigantes, duplicados y código a medias, y te dice dónde mirar primero. Solo lee, funciona sin conexión y no necesita API keys.",
+    tags: ["Python", "CLI", "Rich", "Git"],
+    links: [
+      { label: "Código", url: "https://github.com/misaglight04-ux/repo-xray", icon: "github" },
+    ],
+  },
+  {
+    featured: true,
     title: "luau-toasts",
     description:
       "Notificaciones para juegos de Roblox, hechas con React-Luau. Cuatro tipos (info, éxito, aviso y error), cierre automático con barra de tiempo y una cola que limita cuántas se ven a la vez.",
@@ -45,16 +55,6 @@ const PROJECTS = [
     links: [
       { label: "Ver demo", url: "https://misaglight04-ux.github.io/plantascan-web/", icon: "external" },
       { label: "Código", url: "https://github.com/misaglight04-ux/plantascan-web", icon: "github" },
-    ],
-  },
-  {
-    featured: true,
-    title: "repo-xray",
-    description:
-      "Herramienta de terminal que revisa cualquier repositorio local y le da una nota de salud del 0 al 100. Detecta posibles claves expuestas, archivos gigantes, duplicados y código a medias, y te dice dónde mirar primero. Solo lee, funciona sin conexión y no necesita API keys.",
-    tags: ["Python", "CLI", "Rich", "Git"],
-    links: [
-      { label: "Código", url: "https://github.com/misaglight04-ux/repo-xray", icon: "github" },
     ],
   },
   {
