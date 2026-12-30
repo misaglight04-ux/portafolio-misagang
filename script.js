@@ -38,6 +38,16 @@ const PROJECTS = [
     ],
   },
   {
+    featured: true,
+    title: "repo-xray",
+    description:
+      "Herramienta de terminal que revisa cualquier repositorio local y le da una nota de salud del 0 al 100. Detecta posibles claves expuestas, archivos gigantes, duplicados y código a medias, y te dice dónde mirar primero. Solo lee, funciona sin conexión y no necesita API keys.",
+    tags: ["Python", "CLI", "Rich", "Git"],
+    links: [
+      { label: "Código", url: "https://github.com/misaglight04-ux/repo-xray", icon: "github" },
+    ],
+  },
+  {
     title: "NEXORA Automation Dashboard",
     description:
       "Concepto de panel para gestionar flujos de automatización: búsqueda, filtros, activar o pausar y ejecuciones simuladas. Demo de interfaz con datos de ejemplo.",
