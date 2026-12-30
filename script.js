@@ -72,7 +72,6 @@ const PROJECTS = [
    Frases que se escriben y borran en bucle bajo tu nombre.
 -------------------------------------------------------------------------- */
 const ROLES = [
-  "Desarrollador web en formación",
   "Creador de videojuegos",
   "Automatizando tareas con código",
 ];
