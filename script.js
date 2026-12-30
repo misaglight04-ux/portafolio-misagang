@@ -26,6 +26,16 @@
 -------------------------------------------------------------------------- */
 const PROJECTS = [
   {
+    featured: true,
+    title: "luau-toasts",
+    description:
+      "Notificaciones para juegos de Roblox, hechas con React-Luau. Cuatro tipos (info, éxito, aviso y error), cierre automático con barra de tiempo y una cola que limita cuántas se ven a la vez.",
+    tags: ["Luau", "Roblox", "React-Luau", "Rojo"],
+    links: [
+      { label: "Código", url: "https://github.com/misaglight04-ux/luau-toasts", icon: "github" },
+    ],
+  },
+  {
     // Proyecto real y destacado: en escritorio ocupa toda la fila del grid
     featured: true,
     title: "PlantaScan",
