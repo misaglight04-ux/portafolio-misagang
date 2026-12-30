@@ -318,6 +318,18 @@ body::after {
 .hero__content > *:nth-child(4) { animation-delay: 0.35s; }
 .hero__content > *:nth-child(5) { animation-delay: 0.45s; }
 
+.hero__content > *:nth-child(6) { animation-delay: 0.55s; }
+
+.hero__avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 22px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 32px -8px var(--accent-glow);
+}
+
 /* Píldora "disponible" */
 .eyebrow {
   display: inline-flex;
