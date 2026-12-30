@@ -294,6 +294,15 @@ body::after {
   padding-bottom: clamp(56px, 9vh, 100px);
 }
 
+.hero__globe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -823,7 +832,7 @@ body::after {
 /* ---------- 11. Contacto ---------- */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 22px);
 }
 
@@ -902,6 +911,41 @@ body::after {
 .contact-card:hover .contact-card__arrow {
   color: var(--accent);
   transform: translate(3px, -3px);
+}
+
+/* La tarjeta de Discord es un <button>: igualarla a los enlaces */
+button.contact-card { width: 100%; text-align: left; cursor: pointer; }
+.copy-status.contact-card__arrow { color: var(--accent); }
+
+/* Modelos 3D */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+  margin-top: 48px;
+}
+.model-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 40%, rgba(61, 255, 176, 0.09), transparent 70%);
+  text-align: center;
+}
+.model-card canvas {
+  display: block;
+  width: 100%;
+  height: 230px;
+  cursor: grab;
+  touch-action: pan-y; /* arrastrar en horizontal gira; en vertical sigue el scroll */
+}
+.model-card figcaption {
+  padding-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .models-grid { grid-template-columns: 1fr; }
 }
 
 /* Fila para copiar el correo */

@@ -38,42 +38,21 @@ const PROJECTS = [
     ],
   },
   {
-    title: "Pixel Runner",
+    title: "NEXORA Automation Dashboard",
     description:
-      "Videojuego 2D tipo endless runner hecho sobre Canvas: obstáculos aleatorios, récord guardado en el navegador y controles para teclado y táctil.",
-    tags: ["JavaScript", "Canvas", "Game Dev"],
+      "Concepto de panel para gestionar flujos de automatización: búsqueda, filtros, activar o pausar y ejecuciones simuladas. Demo de interfaz con datos de ejemplo.",
+    tags: ["React", "Vite", "Dashboard"],
     links: [
-      { label: "Ver demo", url: "https://misaglight04-ux.github.io/pixel-runner", icon: "external" },
-      { label: "Código", url: "https://github.com/misaglight04-ux/pixel-runner", icon: "github" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/nexora-automation-dashboard", icon: "github" },
     ],
   },
   {
-    title: "Auto-Organizador",
+    title: "BrightNest Cleaning",
     description:
-      "Script de automatización que ordena la carpeta de descargas por tipo de archivo, renombra documentos y genera un informe diario.",
-    tags: ["Python", "Automatización", "CLI"],
+      "Landing de concepto para una empresa de limpieza ficticia, con formulario de cotización por correo.",
+    tags: ["React", "Vite", "Landing page"],
     links: [
-      { label: "Código", url: "https://github.com/misaglight04-ux/auto-organizador", icon: "github" },
-    ],
-  },
-  {
-    title: "DevNotes",
-    description:
-      "Aplicación web para tomar apuntes con etiquetas, búsqueda instantánea y modo offline usando el almacenamiento local del navegador.",
-    tags: ["HTML", "CSS", "JavaScript", "localStorage"],
-    links: [
-      { label: "Ver demo", url: "https://misaglight04-ux.github.io/devnotes", icon: "external" },
-      { label: "Código", url: "https://github.com/misaglight04-ux/devnotes", icon: "github" },
-    ],
-  },
-  {
-    title: "Clima Ahora",
-    description:
-      "Pequeña app que consulta una API pública de clima: búsqueda por ciudad, pronóstico básico y fondo que cambia según el clima.",
-    tags: ["JavaScript", "API REST", "Fetch"],
-    links: [
-      { label: "Ver demo", url: "https://misaglight04-ux.github.io/clima-ahora", icon: "external" },
-      { label: "Código", url: "https://github.com/misaglight04-ux/clima-ahora", icon: "github" },
+      { label: "Código", url: "https://github.com/misaglight04-ux/brightnest-cleaning-demo", icon: "github" },
     ],
   },
 ];
@@ -167,6 +146,93 @@ function initCardSpotlight() {
       card.style.setProperty("--my", `${event.clientY - rect.top}px`);
     });
   });
+}
+
+/* Inclinación 3D de las tarjetas siguiendo el ratón */
+function initTilt() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.querySelectorAll(".project-card, .contact-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width - 0.5;
+      const y = (event.clientY - r.top) / r.height - 0.5;
+      // En línea: gana a la transición escalonada de .reveal
+      card.style.transition = "transform 0.12s ease-out";
+      card.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transition = card.style.transform = "";
+    });
+  });
+}
+
+/* Esfera de puntos en 3D detrás del hero (canvas 2D, sin librerías) */
+function initGlobe() {
+  const canvas = document.getElementById("globe");
+  const ctx = canvas && canvas.getContext("2d");
+  if (!ctx) return;
+
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = 420;
+  // Espiral de Fibonacci: reparte los puntos de forma uniforme en la esfera
+  const points = Array.from({ length: N }, (_, i) => {
+    const y = 1 - (2 * (i + 0.5)) / N;
+    const r = Math.sqrt(1 - y * y);
+    const a = i * Math.PI * (3 - Math.sqrt(5));
+    return [Math.cos(a) * r, y, Math.sin(a) * r];
+  });
+  let tilt = 0.35, targetTilt = 0.35, angle = 0, frame = 0, visible = true;
+
+  function draw() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    tilt += (targetTilt - tilt) * 0.05;
+
+    const radius = Math.min(w, h) * 0.42;
+    const cx = w > 960 ? w * 0.72 : w / 2;
+    for (const [x, y, z] of points) {
+      const x1 = x * Math.cos(angle) + z * Math.sin(angle);
+      const z1 = z * Math.cos(angle) - x * Math.sin(angle);
+      const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt);
+      const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt);
+      const scale = 2.6 / (2.6 - z2); // perspectiva
+      ctx.fillStyle = `rgba(61, 255, 176, ${0.12 + (z2 + 1) * 0.25})`;
+      ctx.beginPath();
+      ctx.arc(cx + x1 * radius * scale, h / 2 + y2 * radius * scale, 1.4 * scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop() {
+    angle += 0.0025;
+    draw();
+    frame = requestAnimationFrame(loop);
+  }
+
+  if (still) {
+    draw();
+    window.addEventListener("resize", draw);
+    return;
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    targetTilt = 0.35 + (e.clientY / window.innerHeight - 0.5) * 0.7;
+  }, { passive: true });
+
+  // Solo anima mientras el hero está en pantalla
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    cancelAnimationFrame(frame);
+    if (visible) loop();
+  }).observe(canvas);
 }
 
 /* --------------------------------------------------------------------------
@@ -348,11 +414,14 @@ function initActiveNav() {
    Copia el valor de data-copy-email al portapapeles con un aviso visual.
 -------------------------------------------------------------------------- */
 function initCopyEmail() {
-  const button = document.querySelector("[data-copy-email]");
-  const status = document.getElementById("copy-status");
-  if (!button || !status) return;
+  document.querySelectorAll("[data-copy]").forEach(initCopyButton);
+}
 
-  const email = button.dataset.copyEmail;
+function initCopyButton(button) {
+  const status = button.querySelector(".copy-status") || document.getElementById("copy-status");
+  if (!status) return;
+
+  const text = button.dataset.copy;
   let resetTimer;
 
   function showStatus(message, isError = false) {
@@ -366,7 +435,7 @@ function initCopyEmail() {
   // Alternativa para contextos donde navigator.clipboard no está disponible
   function fallbackCopy() {
     const textarea = document.createElement("textarea");
-    textarea.value = email;
+    textarea.value = text;
     textarea.setAttribute("readonly", "");
     textarea.style.position = "fixed";
     textarea.style.opacity = "0";
@@ -387,7 +456,7 @@ function initCopyEmail() {
 
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(text);
         copied = true;
       }
     } catch (err) {
@@ -422,4 +491,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initActiveNav();       // 7. Enlace activo según la sección visible
   initCopyEmail();       // 8. Botón de copiar correo
   initFooterYear();      // 9. Año actual en el footer
+  initTilt();            // 10. Inclinación 3D
+  initGlobe();           // 11. Esfera 3D del hero
 });
